@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "onion": {
+      "serverUrl": "https://mcp.onion4.ai/mcp"
+    }
+  }
+}

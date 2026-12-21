@@ -1,0 +1,38 @@
+name: publish
+
+# A tag v<version> publishes server.json to the official MCP Registry
+# (registry.modelcontextprotocol.io). Directories that read the registry,
+# GitHub's MCP Registry among them, pick it up from there.
+#
+# GitHub OIDC grants io.github.<repository owner>/* exactly as GitHub spells
+# the owner, so the name in server.json is io.github.HostwerkFZE/onion.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+env:
+  MCP_PUBLISHER_VERSION: v1.8.41
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # GitHub OIDC login to the registry
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      # The tag must be v<version> of every manifest.
+      - run: node scripts/check.mjs
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
+        run: .github/install-mcp-publisher.sh
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish

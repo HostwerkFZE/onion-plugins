@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.HostwerkFZE/onion",
+  "title": "Onion",
+  "description": "Structured data from public web pages, bot-protected ones too: a URL and a plain-language ask.",
+  "repository": {
+    "url": "https://github.com/HostwerkFZE/onion-plugins",
+    "source": "github"
+  },
+  "websiteUrl": "https://onion4.ai",
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.onion4.ai/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional. \"Bearer <your Onion API key>\" runs requests on your plan; without it you get the free anonymous tier.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

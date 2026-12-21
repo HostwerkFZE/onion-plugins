@@ -1,0 +1,11 @@
+{
+  "name": "onion",
+  "version": "0.1.0",
+  "description": "Structured data from public web pages, including ones that block bots: give a URL and say what you need.",
+  "mcpServers": {
+    "onion": {
+      "type": "http",
+      "url": "https://mcp.onion4.ai/mcp"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "onion-plugins",
+  "owner": {
+    "name": "Hostwerk FZE",
+    "url": "https://onion4.ai"
+  },
+  "description": "Onion for Claude Code: the Onion MCP server and a skill for extracting data from web pages.",
+  "plugins": [
+    {
+      "name": "onion",
+      "source": "./",
+      "description": "Structured data from public web pages, including ones that block bots: give a URL and say what you need.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "tags": [
+        "web-scraping",
+        "data-extraction",
+        "crawler",
+        "mcp",
+        "structured-data"
+      ]
+    }
+  ]
+}

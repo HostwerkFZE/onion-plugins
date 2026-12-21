@@ -1,0 +1,37 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  MCP_PUBLISHER_VERSION: v1.8.41
+
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      # Versions, the server address and each directory's limits, across every manifest.
+      - run: node scripts/check.mjs
+      # Claude Code's own validator, with the plugin directory's checks.
+      - run: npx --yes @anthropic-ai/claude-code plugin validate . --profile directory --strict
+      # Gemini CLI's validator for gemini-extension.json.
+      - run: npx --yes @google/gemini-cli extensions validate .
+
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
+        run: .github/install-mcp-publisher.sh
+      - run: ./mcp-publisher validate

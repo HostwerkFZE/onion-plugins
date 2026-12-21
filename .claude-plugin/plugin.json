@@ -1,0 +1,42 @@
+{
+  "name": "onion",
+  "displayName": "Onion",
+  "version": "0.1.0",
+  "description": "Structured data from public web pages, including ones that block bots: give a URL and say what you need.",
+  "author": {
+    "name": "Hostwerk FZE",
+    "url": "https://onion4.ai"
+  },
+  "homepage": "https://onion4.ai",
+  "repository": "https://github.com/HostwerkFZE/onion-plugins",
+  "license": "MIT",
+  "keywords": [
+    "web-scraping",
+    "data-extraction",
+    "crawler",
+    "mcp",
+    "structured-data"
+  ],
+  "documentationUrl": "https://onion4.ai/docs/",
+  "supportUrl": "https://onion4.ai/support",
+  "privacyPolicyUrl": "https://onion4.ai/privacy",
+  "termsOfServiceUrl": "https://onion4.ai/terms",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "Onion API key (optional)",
+      "description": "Leave empty to use the free anonymous tier. A key from https://user.onion4.ai/key runs requests on your plan.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "mcpServers": {
+    "onion": {
+      "type": "http",
+      "url": "https://mcp.onion4.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  }
+}
