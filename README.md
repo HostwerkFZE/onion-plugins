@@ -27,6 +27,7 @@ same two things:
 | **Antigravity CLI** | `agy plugin install https://github.com/HostwerkFZE/onion-plugins` |
 | **Qwen Code** | `qwen extensions install HostwerkFZE/onion-plugins` |
 | **Gemini CLI** | `gemini extensions install https://github.com/HostwerkFZE/onion-plugins` |
+| **DeepSeek Harness** | **Plugins** → switch on **Connectors** (Experimental plugins) → **+ → Add MCP server**: URL `https://mcp.onion4.ai/mcp`, **Authentication** **Bearer token** with your key, or **None** |
 | **Any MCP client** | Server `https://mcp.onion4.ai/mcp`, or `io.github.HostwerkFZE/onion` in the [MCP Registry](https://registry.modelcontextprotocol.io) |
 
 ## Plans and API keys
@@ -72,7 +73,7 @@ Registry's own validators.
 
 ## Support
 
-- Documentation: https://onion4.ai/docs/
+- Documentation: https://docs.onion4.ai/
 - Support: https://onion4.ai/support
 - Privacy: https://onion4.ai/privacy
 - Terms: https://onion4.ai/terms
